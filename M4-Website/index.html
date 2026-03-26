@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>M4 CS GT4 Cinematic</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: serif;
+      overflow: hidden;
+    }
+
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.1);
+      filter: blur(10px);
+      transition: all 1.2s ease;
+    }
+
+    .active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 42px;
+      letter-spacing: 3px;
+      text-shadow: 0 0 15px rgba(255,255,255,0.3);
+    }
+
+    p {
+      max-width: 650px;
+      opacity: 0.9;
+      font-size: 18px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      position: absolute;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.25);
+    }
+
+    .center-btn {
+      bottom: 50px;
+      width: 120px;
+    }
+
+    .right-bottom {
+      right: 40px;
+      bottom: 40px;
+      width: 80px;
+    }
+
+    /* CAR */
+    .car {
+      width: 500px;
+      transition: transform 2s ease;
+    }
+
+    .move {
+      transform: translateX(250px);
+    }
+
+    .zoom {
+      transform: scale(1.1);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active" style="background-image: url('bg1.png');">
+  <h1>M4 CS</h1>
+  <img src="m4-logo.png" class="btn center-btn" onclick="nextPage()">
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page" style="background-image: url('side-view.jpg');">
+  <h1>Forged for Battle</h1>
+  <p>
+    Built with lightweight materials and racing precision.
+    Designed for endurance and track domination.
+  </p>
+  <img src="m4-logo.png" class="btn center-btn" onclick="nextPage()">
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page" style="background-image: url('bg1.png');">
+
+  <img src="car-front.png" class="car" id="car">
+
+  <h1 id="title">Power Awakens</h1>
+  <p id="desc">A machine waiting to unleash its true strength...</p>
+
+  <img src="engine.png" id="engineBtn" 
+       class="btn right-bottom" 
+       onclick="nextPage()" 
+       style="display:none;">
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page" style="background-image: url('achievements.jpg');">
+  <h1>Achievements</h1>
+  <p>
+    Dominating GT4 championships worldwide.
+    Proven performance and racing excellence.
+  </p>
+  <img src="trophy.png" class="btn right-bottom" onclick="nextPage()">
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page" style="background-image: url('bg1.png');">
+  <h1>Legacy</h1>
+  <p>
+    Not just a machine… a warrior.
+    Thank you for witnessing the story.
+  </p>
+</div>
+
+<script>
+  let current = 1;
+
+  function showPage(num) {
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(p => {
+      p.classList.remove('active');
+    });
+
+    setTimeout(() => {
+      document.getElementById('page' + num).classList.add('active');
+    }, 100);
+
+    if (num === 3) {
+      startCarSequence();
+    }
+  }
+
+  function nextPage() {
+    if (current < 5) {
+      current++;
+      showPage(current);
+    }
+  }
+
+  function startCarSequence() {
+    let car = document.getElementById("car");
+    let title = document.getElementById("title");
+    let desc = document.getElementById("desc");
+    let engineBtn = document.getElementById("engineBtn");
+
+    // Zoom effect
+    car.classList.add("zoom");
+
+    // Move car
+    setTimeout(() => {
+      car.classList.add("move");
+    }, 800);
+
+    // Change to engine explanation
+    setTimeout(() => {
+      title.innerText = "Engine & Performance";
+      desc.innerText =
+        "Powered by a 3.0L twin-turbo inline-6 engine delivering extreme track performance. Built for precision, aerodynamics, and endurance.";
+    }, 2000);
+
+    // Show engine button
+    setTimeout(() => {
+      engineBtn.style.display = "block";
+    }, 3500);
+  }
+</script>
+
+</body>
+</html>
